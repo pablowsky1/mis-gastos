@@ -123,6 +123,13 @@ input.big{font:700 2rem 'Bricolage Grotesque',system-ui,sans-serif;text-align:ce
 .tr{height:8px;border-radius:6px;background:var(--bg);overflow:hidden}.tr i{display:block;height:100%;border-radius:6px}
 .ok{background:#12926b}.am{background:#f0a62a}.no{background:var(--rd)}
 .rr{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.rr small{display:block}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 10px;background:none;color:var(--fg);box-shadow:none!important;text-align:left;font-weight:500;border-radius:12px}
+.mi:hover{background:var(--bg);filter:none}.mi.pr{background:var(--ac);color:var(--on);justify-content:center;font-weight:600;margin:4px 0}.mi.pr:hover{background:var(--ac);filter:brightness(1.08)}
+.mi.danger{color:var(--rd)}.msep{height:1px;background:var(--bd);margin:6px 0}
+.mrow{display:flex;gap:12px;align-items:center;padding:4px 4px 12px}.mrow small{display:block}
+.mav{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:1.1rem;flex:0 0 auto}
+.mav.g0{background:#fff;color:#4285f4;box-shadow:inset 0 0 0 1px var(--bd);font-family:Arial,sans-serif}
+.appbar,.bnav,.empty{display:none}
 .cl,.fab,.fab2{display:none}
 @media(max-width:700px){
 main{padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
@@ -174,11 +181,54 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
 #tbl td.ac2{display:flex;gap:4px}.ac2 button+button{margin-left:0}
 .pf{grid-template-columns:1fr}
 }
+@media(max-width:700px){
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent}
+button,summary{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active{transform:scale(.97)}
+main{padding:0 12px calc(96px + env(safe-area-inset-bottom))}
+.top,.tools,#ghd,.fab,.fab2,details.add{display:none}
+.appbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:35;margin:0 -12px 12px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--hero);color:#f3f6fb}
+.appbar .logo{width:36px;height:36px;font-size:1.1rem;background:rgba(255,255,255,.1);border-radius:11px}
+.abt{flex:1;min-width:0;line-height:1.2}.abt b{display:block;font:700 1.12rem 'Bricolage Grotesque',system-ui,sans-serif}
+.abt small{display:block;font-size:.72rem;color:rgba(243,246,251,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;box-shadow:none;font-size:1.4rem;overflow:hidden}
+.ib img{width:100%;height:100%;object-fit:cover}.ib span{font:700 1rem Arial,sans-serif}
+#ucard{padding:0;border:0;background:none;margin:0}#msg{padding:0 2px;margin:0 0 8px!important}#msg:empty{display:none}
+.card{border-radius:16px}button{border-radius:12px}
+button.s{background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:none}
+.card.filt{flex-wrap:nowrap;overflow-x:auto;background:none;border:0;padding:2px 0;margin:4px 0 10px;gap:8px;scrollbar-width:none}
+.filt .mut{display:none}
+.card.filt select,.card.filt button{flex:0 0 auto;min-height:40px;border-radius:99px;padding:0 14px;font-weight:600}
+.card.filt select{background:var(--card);border:1px solid var(--bd);color:var(--fg)}
+.hero{border-radius:20px}
+.lr{padding:11px 8px}.tr{height:10px}
+#tbl td:nth-child(2){justify-self:start;align-self:center;background:color-mix(in srgb,var(--ac) 12%,transparent);padding:1px 9px;border-radius:99px;font-size:.74rem;font-weight:600}
+.r.in{color:#12926b}
+@media(prefers-color-scheme:dark){.r.in{color:#34d399}}
+[id^=s-],#pcard{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
+.empty.vis{display:block;text-align:center;padding:30px 18px}
+.eico{width:58px;height:58px;border-radius:18px;background:var(--hero);color:#34d399;display:grid;place-items:center;margin:0 auto 12px;font:700 1.8rem 'Bricolage Grotesque',system-ui,sans-serif}
+.bnav{display:grid;grid-template-columns:1fr 1fr 66px 1fr 1fr;align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--mut);box-shadow:none;font-size:.66rem;font-weight:600;min-height:52px;padding:4px 0;border-radius:12px}
+.bnav button.on{color:var(--ac)}
+.bnav .plus{width:58px;height:58px;min-height:58px;border-radius:50%;background:var(--ac);color:var(--on);font-size:2rem;font-weight:400;margin-top:-26px;justify-self:center;align-self:start;justify-content:center;padding:0;box-shadow:0 6px 18px rgba(58,75,214,.45)}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.ov.sheet .md::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--bd);margin:-6px auto 14px}
+.md input[type=text],.md input[type=date],.md select{min-height:48px}
+.qf input{min-height:46px}
+}
 .hide{display:none}
 </style>
 </head>
 <body>
 <main>
+<div class="appbar">
+  <span class="logo">€</span>
+  <div class="abt"><b>Mis gastos</b><small id="sync2">Tus cuentas claras</small></div>
+  <button class="ib" onclick="menuCuenta()" aria-label="Cuenta de Google"><img id="abAv" class="hide" alt="" referrerpolicy="no-referrer"><span id="abG">G</span></button>
+  <button class="ib" onclick="menuOpc()" aria-label="Más opciones">⋮</button>
+</div>
 <header class="top">
   <div class="brand"><span class="logo">€</span><div><h1>Mis gastos</h1><p class="sub">Tus cuentas claras, en cualquier dispositivo.</p></div></div>
   <div id="cloud" class="acct">
@@ -189,7 +239,7 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
   </div>
 </header>
 
-<div class="card">
+<div class="card" id="ucard">
   <div class="tools">
     <input type="file" id="f" accept=".xlsx,.xls,.csv" multiple class="hide">
     <button onclick="f.click()">Subir Excel</button>
@@ -201,13 +251,15 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
   </div>
   <div id="msg" class="mut" style="margin-top:10px"></div>
   <details id="warn" class="wa hide"></details>
-  <details style="margin-top:10px"><summary class="mut">Guardar en GitHub (opcional): conserva tus datos y un historial de versiones</summary>
+  <details id="ghd" style="margin-top:10px"><summary class="mut">Guardar en GitHub (opcional): conserva tus datos y un historial de versiones</summary>
     <p class="mut">Crea un repositorio <b>privado</b> distinto al de esta web (por ejemplo <code>mis-gastos-datos</code>, con README) y un token en GitHub → Settings → Developer settings → Fine-grained tokens: solo para ese repo, permiso <i>Contents: Read and write</i> y fecha de caducidad. El token se guarda únicamente en este navegador.</p>
     <div class="row"><input type="text" id="ghr" placeholder="usuario/repositorio" style="flex:1;min-width:180px"><input type="password" id="ght" placeholder="Token" style="flex:1;min-width:180px"><button onclick="conectar()">Conectar</button><button class="s" onclick="desconectar()">Desconectar</button></div>
   </details>
 </div>
 
 <div id="app" class="lay"><div>
+  <div class="card empty" id="empty"><div class="eico">€</div><h2>Empieza a registrar tus cuentas</h2><p class="mut">Sube tu Excel o añade tu primer gasto con el botón ＋.</p>
+    <div class="row" style="justify-content:center"><button onclick="f.click()">Subir Excel</button><button class="s" onclick="qaOpen()">Añadir un gasto</button></div></div>
   <div class="card row filt dat">
     <span class="mut">Periodo:</span>
     <select id="fy" onchange="S.y=this.value;S.n=40;pintar()"></select>
@@ -215,7 +267,7 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
     <button class="s" onclick="limpiar()">Ver todo</button>
     <button id="chip" class="hide" onclick="setCat('')"></button>
   </div>
-    <section class="hero dat">
+    <section class="hero dat" id="s-res">
     <h2 id="hP"></h2><p class="cap" id="hMes"></p>
     <div class="kpis" id="kpis"></div>
     <div class="chwrap"><div id="axis"></div><div class="ch" id="chart"></div></div>
@@ -242,7 +294,7 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
     </div>
     <datalist id="cl"></datalist><div id="nmsg" class="mut" style="margin-top:6px"></div>
   </details>
-  <div class="card dat">
+  <div class="card dat" id="s-mov">
     <h2>Movimientos</h2>
     <div class="row" style="margin-bottom:8px">
       <button id="tg" onclick="S.tab='g';S.n=40;pintar()">Gastos</button>
@@ -264,6 +316,13 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
 
 <div id="ov" class="ov hide" onclick="if(event.target===this)cerrar()"><div class="card md" id="mdb"></div></div>
 <div id="toast" class="toast hide"></div>
+<nav class="bnav" aria-label="Navegación">
+  <button data-t="s-res" onclick="irA('s-res')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Resumen</span></button>
+  <button data-t="s-mov" onclick="irA('s-mov')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Movimientos</span></button>
+  <button class="plus" onclick="qaOpen()" aria-label="Añadir gasto o ingreso">＋</button>
+  <button data-t="pcard" onclick="irA('pcard')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/></svg><span>Presupuestos</span></button>
+  <button onclick="toggleChat()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span>Preguntar</span></button>
+</nav>
 <button class="fab2" onclick="qaOpen()">＋ Añadir</button>
 <script>
 /* ===== SINCRONIZACIÓN EN LA NUBE (Firebase) =====
@@ -388,6 +447,7 @@ function nubeInit(){
       $('cn').textContent=u?(u.displayName||u.email):'Sin sesión';
       $('cu').textContent=u?(u.email||'Datos sincronizados con tu cuenta'):'Entra para guardar tus datos en la nube y verlos en cualquier dispositivo.';
       $('cav').classList.toggle('hide',!(u&&u.photoURL));if(u&&u.photoURL)$('cav').src=u.photoURL;
+      $('abAv').classList.toggle('hide',!(u&&u.photoURL));$('abG').classList.toggle('hide',!!(u&&u.photoURL));$('abG').textContent=u?(u.displayName||u.email||'?')[0].toUpperCase():'G';if(u&&u.photoURL)$('abAv').src=u.photoURL;
       if(!u){aplicarRec();return}
       try{
         setSync('Sincronizando con la nube…');
@@ -409,7 +469,7 @@ let GH=null,sha=null,tm;
 const API=()=>`https://api.github.com/repos/${GH.repo}/contents/data/movimientos.json`;
 const GHH=()=>({Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json'});
 const b64=s=>{let x='';new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
-function setSync(m,err){$('sync').textContent=m;$('sync').className=err?'wa':'mut'}
+function setSync(m,err){$('sync').textContent=m;$('sync').className=err?'wa':'mut';$('sync2').textContent=m}
 async function ghLeer(){
   const r=await fetch(API(),{headers:GHH(),cache:'no-store'});
   if(r.status===404){sha=null;return null}
@@ -514,7 +574,7 @@ function toast(m,undo){
   t.classList.remove('hide');clearTimeout(tmT);tmT=setTimeout(()=>t.classList.add('hide'),6500);
 }
 function deshacer(){const i=rows.indexOf(LAST);if(i>=0)del(i,true);LAST=null;$('toast').classList.add('hide')}
-function ov(html,sheet){$('mdb').innerHTML=html;const o=$('ov');o.classList.remove('hide');o.classList.toggle('sheet',!!sheet)}
+function ov(html,sheet){$('mdb').innerHTML=html;const o=$('ov');o.classList.remove('hide');o.classList.toggle('sheet',!!sheet||matchMedia('(max-width:700px)').matches)}
 function cerrar(){$('ov').classList.add('hide')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 function presTxt(x){
@@ -525,6 +585,7 @@ function presTxt(x){
 
 /* presupuestos */
 function pintarAj(){
+  $('empty').classList.toggle('vis',!rows.length);
   const ms=[...new Set(rows.map(x=>x.mes))].sort(),m=S.y&&S.m?S.y+'-'+S.m:ms.at(-1),P=AJ.pres,ks=Object.keys(P);
   const g=group(rows.filter(x=>x.t==='g'&&x.mes===m),'cat');
   $('pH').textContent='Presupuestos'+(m?' de '+mesTxt(m):'');
@@ -614,6 +675,28 @@ function qaG(){
   anadir();cerrar();
 }
 
+/* ---------- menús y navegación (móvil) ---------- */
+function menuCuenta(){
+  const u=user,nm=u?(u.displayName||u.email||'Cuenta'):'Sin sesión';
+  ov(`<div class="mrow">${u&&u.photoURL?`<img class="mav" src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:`<span class="mav${u?'':' g0'}">${u?esc(nm[0].toUpperCase()):'G'}</span>`}<div><b>${esc(nm)}</b><small class="mut">${esc(u?(u.email||''):'Entra para guardar tus datos en la nube y verlos en cualquier dispositivo')}</small></div></div>`
+    +(u?'<button class="mi" onclick="cerrar();salir()">Cerrar sesión</button>':'<button class="mi pr" onclick="cerrar();entrar()">Iniciar sesión con Google</button>'),true);
+}
+function menuOpc(){
+  ov(`<button class="mi" onclick="cerrar();f.click()">Subir Excel</button>
+  <button class="mi" onclick="cerrar();exportar(false)">Descargar todo en Excel</button>
+  <button class="mi" onclick="cerrar();exportar(true)">Descargar lo que estoy viendo</button>
+  <div class="msep"></div>
+  <button class="mi" onclick="cerrar();abrirRec()">Gastos recurrentes</button>
+  <button class="mi" onclick="cerrar();abrirPres()">Configurar presupuestos</button>
+  <div class="msep"></div>
+  <button class="mi danger" onclick="cerrar();borrar()">Borrar datos de este navegador</button>`,true);
+}
+function irA(id){const e=$(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('.bnav [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===x.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+  ['s-res','s-mov','pcard'].forEach(i=>{const e=$(i);if(e)io.observe(e)});
+}
+
 /* ---------- panel ---------- */
 const sel=()=>rows.filter(x=>(!S.y||x.mes.startsWith(S.y))&&(!S.m||x.mes.slice(5)===S.m));
 function opciones(){
@@ -670,7 +753,7 @@ function pintar(){
   $('tg').className=S.tab==='g'?'':'s';$('ti').className=S.tab==='i'?'':'s';
   const q=norm($('s').value);
   const L=sub.filter(x=>x.t===S.tab&&(S.tab!=='g'||!S.cat||x.cat===S.cat)&&(!q||norm(x.det+' '+(x.cat||'')+' '+(x.ori||'')).includes(q))).sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  $('tbl').innerHTML='<table>'+L.slice(0,S.n).map(x=>`<tr${x===LAST?' class="nw"':''}><td>${x.fecha}</td><td>${esc(x.t==='g'?x.cat:x.ori)}</td><td>${esc(x.det)}</td><td class="r">${eur(x.cant)}</td><td class="ac2"><button class="s x" title="Editar" onclick="editar(${rows.indexOf(x)})">✎</button><button class="s x" title="Borrar" onclick="del(${rows.indexOf(x)})">✕</button></td></tr>`).join('')+'</table>'
+  $('tbl').innerHTML='<table>'+L.slice(0,S.n).map(x=>`<tr${x===LAST?' class="nw"':''}><td>${x.fecha}</td><td>${esc(x.t==='g'?x.cat:x.ori)}</td><td>${esc(x.det)}</td><td class="r${x.t==='i'?' in':''}">${eur(x.cant)}</td><td class="ac2"><button class="s x" title="Editar" onclick="editar(${rows.indexOf(x)})">✎</button><button class="s x" title="Borrar" onclick="del(${rows.indexOf(x)})">✕</button></td></tr>`).join('')+'</table>'
     +(L.length>S.n?`<button class="s" onclick="S.n+=40;pintar()">Ver más (${L.length-S.n})</button>`:'')+`<p class="mut">${L.length} movimientos · ${eur(sum(L))}</p>`;
 }
 $('chart').onclick=e=>{const c=e.target.closest('.cm');if(c){S.y=c.dataset.m.slice(0,4);S.m=c.dataset.m.slice(5);S.n=40;sync();pintar()}};
