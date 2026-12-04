@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis gastos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101b2e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -103,7 +107,23 @@ details.add{border-left:4px solid var(--ac)}
 .g{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#4285f4;font:700 .8rem Arial,sans-serif;margin-right:8px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .nw td{background:color-mix(in srgb,var(--ac) 14%,transparent)}
-.cl,.fab{display:none}
+.ac2{white-space:nowrap}.ac2 button+button{margin-left:4px}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(10,17,29,.55);display:grid;place-items:center;padding:16px}
+.md{width:min(520px,100%);max-height:92vh;overflow:auto;margin:0}
+.ov.sheet{place-items:end center;padding:0}.ov.sheet .md{border-radius:20px 20px 0 0;width:100%;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.fm{display:grid;gap:10px}.fm label{display:grid;gap:4px;font-size:.85rem;color:var(--mut)}.fm input,.fm select{width:100%}
+.pf{grid-template-columns:1fr 1fr;max-height:50vh;overflow:auto}
+.md>input,.md>.row,.seg,.qg{margin-bottom:10px}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+input.big{font:700 2rem 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;min-height:64px}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.qg button{padding:10px 4px;font-size:.85rem;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;display:flex;gap:12px;align-items:center;background:var(--hero);color:#f3f6fb;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:min(92vw,520px);font-size:.92rem}
+.toast button{background:none;color:#9aa7ff;box-shadow:inset 0 0 0 1.5px #9aa7ff}
+.pb>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;margin:10px 0 4px}
+.tr{height:8px;border-radius:6px;background:var(--bg);overflow:hidden}.tr i{display:block;height:100%;border-radius:6px}
+.ok{background:#12926b}.am{background:#f0a62a}.no{background:var(--rd)}
+.rr{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.rr small{display:block}
+.cl,.fab,.fab2{display:none}
 @media(max-width:700px){
 main{padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
 body{overflow-x:hidden}body.ch-open{overflow:hidden}
@@ -149,6 +169,10 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
 .st{margin-left:0;width:100%;text-align:left}
 .tools .dd:last-of-type .dm{left:auto;right:0}.dm{min-width:min(260px,80vw)}
 .logo{width:38px;height:38px}
+.fab2{display:flex;align-items:center;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border-radius:99px;padding:0 20px;font-size:1.02rem;box-shadow:0 8px 24px rgba(16,24,40,.3)}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+#tbl td.ac2{display:flex;gap:4px}.ac2 button+button{margin-left:0}
+.pf{grid-template-columns:1fr}
 }
 .hide{display:none}
 </style>
@@ -201,7 +225,13 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
     <div class="card"><h2>Gastos por categoría <span class="mut">(toca para filtrar)</span></h2><div id="porCat"></div></div>
     <div class="card"><h2>Ingresos por origen</h2><div id="porOri"></div></div>
   </div>
-    <details class="card add" open><summary><b>➕ Añadir un gasto o ingreso</b></summary>
+    <div class="card" id="pcard">
+    <div class="row" style="justify-content:space-between"><h2 id="pH" style="margin:0">Presupuestos</h2>
+      <div class="row"><button class="s x" onclick="abrirPres()">Configurar</button><button class="s x" onclick="abrirRec()">Recurrentes</button></div></div>
+    <div id="pB" style="margin-top:12px"></div>
+    <div class="mut" id="rN" style="margin-top:8px"></div>
+  </div>
+  <details class="card add" open><summary><b>➕ Añadir un gasto o ingreso</b></summary>
     <div class="row" style="margin-top:10px">
       <select id="nt"><option value="g">Gasto</option><option value="i">Ingreso</option></select>
       <input type="date" id="nf">
@@ -232,6 +262,9 @@ details.card #nt,details.card #nf{flex:1 1 calc(50% - 5px)!important;width:auto!
 </div>
 </main>
 
+<div id="ov" class="ov hide" onclick="if(event.target===this)cerrar()"><div class="card md" id="mdb"></div></div>
+<div id="toast" class="toast hide"></div>
+<button class="fab2" onclick="qaOpen()">＋ Añadir</button>
 <script>
 /* ===== SINCRONIZACIÓN EN LA NUBE (Firebase) =====
    Pega aquí los datos de tu proyecto (Firebase > Configuración del proyecto > Tus apps > SDK).
@@ -355,14 +388,15 @@ function nubeInit(){
       $('cn').textContent=u?(u.displayName||u.email):'Sin sesión';
       $('cu').textContent=u?(u.email||'Datos sincronizados con tu cuenta'):'Entra para guardar tus datos en la nube y verlos en cualquier dispositivo.';
       $('cav').classList.toggle('hide',!(u&&u.photoURL));if(u&&u.photoURL)$('cav').src=u.photoURL;
-      if(!u)return;
+      if(!u){aplicarRec();return}
       try{
         setSync('Sincronizando con la nube…');
-        const d=await nubeCargar();
+        const d=await nubeCargar();try{await ajNube()}catch{}
         if(d.length){rows=d;consolidar();try{localStorage.setItem('gastos_v2',JSON.stringify(rows))}catch{}opciones();sync();pintar();setSync(`Sincronizado ✓ ${rows.length} movimientos desde la nube.`)}
         else if(rows.length){rows.forEach(x=>dirty.add(x.mes));guardar()}
         else setSync('Sesión iniciada. Sube tu Excel o añade movimientos.');
       }catch(e){setSync('No pude leer de la nube: '+e.message,1)}
+      aplicarRec();
     });
   }catch(e){aviso('Error al iniciar Firebase: '+e.message)}
 }
@@ -429,8 +463,9 @@ function anadir(){
   if(t==='g'&&S.cat&&S.cat!==x.cat)S.cat='';
   opciones();sync();pintar();
   $('na').value=$('nd').value='';$('nmsg').textContent='Añadido ✓ '+eur(a)+' ('+(t==='g'?'gasto':'ingreso')+')';
+  toast('Añadido '+eur(a)+presTxt(x),true);
 }
-function del(i){if(i<0||!confirm('¿Borrar este movimiento?'))return;dirty.add(rows[i].mes);rows.splice(i,1);consolidar();guardar();opciones();sync();pintar()}
+function del(i,sin){if(i<0||(!sin&&!confirm('¿Borrar este movimiento?')))return;dirty.add(rows[i].mes);rows.splice(i,1);consolidar();guardar();opciones();sync();pintar()}
 function borrar(){try{localStorage.removeItem('gastos_v2')}catch{}rows=[];$('msg').textContent='Datos borrados.';$('warn').classList.add('hide');pintar()}
 
 /* ---------- exportar a Excel (mismo formato: una hoja por mes) ---------- */
@@ -455,6 +490,128 @@ function exportar(vista){
     });
     XLSX.writeFile(wb,'gastos_'+(vista?(S.y||'todo')+(S.m?'-'+S.m:'')+'_':'')+new Date().toISOString().slice(0,10)+'.xlsx');
   }catch(e){alert('No pude crear el Excel: '+e.message)}
+}
+
+/* ---------- ajustes: presupuestos y recurrentes ---------- */
+let AJ={pres:{},rec:[]},tmT;
+try{Object.assign(AJ,JSON.parse(localStorage.getItem('gastos_aj')))}catch{}
+const ajRef=()=>db.collection('users').doc(user.uid).collection('meta').doc('ajustes');
+function guardarAj(){
+  try{localStorage.setItem('gastos_aj',JSON.stringify(AJ))}catch{}
+  if(user)ajRef().set(JSON.parse(JSON.stringify(AJ))).catch(e=>setSync('No pude guardar los ajustes: '+e.message,1));
+}
+async function ajNube(){
+  const s=await ajRef().get();
+  if(s.exists){AJ=Object.assign({pres:{},rec:[]},s.data());try{localStorage.setItem('gastos_aj',JSON.stringify(AJ))}catch{}}
+  else if(Object.keys(AJ.pres).length||AJ.rec.length)guardarAj();
+}
+const sig=m=>{let y=+m.slice(0,4),k=+m.slice(5)+1;if(k>12){k=1;y++}return y+'-'+String(k).padStart(2,'0')};
+const ant=m=>{let y=+m.slice(0,4),k=+m.slice(5)-1;if(k<1){k=12;y--}return y+'-'+String(k).padStart(2,'0')};
+const hoy=()=>new Date().toISOString().slice(0,10);
+function toast(m,undo){
+  const t=$('toast');
+  t.innerHTML=`<span>${esc(m)}</span>`+(undo?'<button class="s x" onclick="deshacer()">Deshacer</button>':'');
+  t.classList.remove('hide');clearTimeout(tmT);tmT=setTimeout(()=>t.classList.add('hide'),6500);
+}
+function deshacer(){const i=rows.indexOf(LAST);if(i>=0)del(i,true);LAST=null;$('toast').classList.add('hide')}
+function ov(html,sheet){$('mdb').innerHTML=html;const o=$('ov');o.classList.remove('hide');o.classList.toggle('sheet',!!sheet)}
+function cerrar(){$('ov').classList.add('hide')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+function presTxt(x){
+  if(x.t!=='g'||!AJ.pres[x.cat])return '';
+  const v=sum(rows.filter(y=>y.t==='g'&&y.cat===x.cat&&y.mes===x.mes)),l=AJ.pres[x.cat];
+  return v>l?`. Te has pasado del presupuesto de ${x.cat} (${eur(v)} de ${eur(l)}).`:v>l*.85?`. Llevas ${eur(v)} de ${eur(l)} en ${x.cat}.`:'';
+}
+
+/* presupuestos */
+function pintarAj(){
+  const ms=[...new Set(rows.map(x=>x.mes))].sort(),m=S.y&&S.m?S.y+'-'+S.m:ms.at(-1),P=AJ.pres,ks=Object.keys(P);
+  const g=group(rows.filter(x=>x.t==='g'&&x.mes===m),'cat');
+  $('pH').textContent='Presupuestos'+(m?' de '+mesTxt(m):'');
+  $('pB').innerHTML=ks.length&&m?ks.sort((a,b)=>(g[b]||0)/P[b]-(g[a]||0)/P[a]).map(k=>{
+    const v=g[k]||0,q=v/P[k];
+    return `<div class="pb"><div><span>${esc(k)}</span><b class="${q>1?'neg':''}">${eur(v)} de ${eur(P[k])}</b></div><div class="tr"><i class="${q>1?'no':q>.75?'am':'ok'}" style="width:${Math.min(q*100,100)}%"></i></div></div>`}).join('')
+    :'<span class="mut">Aún no hay presupuestos. Pulsa «Configurar» para fijar un límite mensual por categoría.</span>';
+  const n=AJ.rec.filter(r=>r.on).length;
+  $('rN').textContent=n?`${n} movimiento${n>1?'s':''} recurrente${n>1?'s':''} activo${n>1?'s':''}.`:'Sin movimientos recurrentes.';
+}
+function abrirPres(){
+  const cs=Object.entries(group(rows.filter(x=>x.t==='g'),'cat')).sort(desc).map(x=>x[0]);
+  ov('<h2>Presupuesto mensual por categoría</h2><p class="mut">Fija un límite en euros. Deja en blanco las categorías que no quieras controlar.</p><div class="fm pf">'
+    +(cs.length?cs.map(c=>`<label>${esc(c)}<input type="text" inputmode="decimal" data-c="${esc(c)}" value="${AJ.pres[c]?String(AJ.pres[c]).replace('.',','):''}" placeholder="sin límite"></label>`).join(''):'<span class="mut">Primero añade o sube algunos gastos.</span>')
+    +'</div><div class="row" style="margin-top:14px"><button onclick="guardarPres()">Guardar</button><button class="s" onclick="cerrar()">Cancelar</button></div>');
+}
+function guardarPres(){
+  const P={};document.querySelectorAll('#mdb [data-c]').forEach(i=>{const v=num(i.value);if(v>0)P[i.dataset.c]=v});
+  AJ.pres=P;guardarAj();cerrar();pintar();
+}
+
+/* recurrentes */
+function aplicarRec(){
+  const h=hoy();let n=0;
+  AJ.rec.forEach(r=>{
+    if(!r.on)return;
+    for(let m=sig(r.ult);;m=sig(m)){
+      const f=m+'-'+String(r.dia).padStart(2,'0');
+      if(f>h)break;
+      const x={t:r.t,fecha:f,mes:m,cant:r.cant,det:r.det,src:'recurrente',rid:r.id};
+      if(r.t==='g'){x.c0=norm(r.cat);x.cat=x.c0||'sin categoria'}else{x.cat='ingreso';x.ori=origen(r.det+' '+r.cat)}
+      rows.push(x);dirty.add(m);r.ult=m;n++;
+    }
+  });
+  if(n){consolidar();guardarAj();guardar();opciones();sync();pintar();toast(`${n} movimiento${n>1?'s':''} recurrente${n>1?'s':''} añadido${n>1?'s':''} automáticamente.`)}
+}
+function abrirRec(){
+  ov('<h2>Movimientos recurrentes</h2><p class="mut">Se añaden solos cada mes en el día indicado. Después puedes editarlos o borrarlos como cualquier otro movimiento.</p>'
+   +(AJ.rec.length?AJ.rec.map((r,k)=>`<div class="rr"><div><b>${esc(r.det||r.cat||'Sin nombre')}</b><small class="mut">${r.t==='g'?'Gasto':'Ingreso'}, día ${r.dia}${r.cat?', '+esc(r.cat):''}${r.on?'':' (en pausa)'}</small></div><b>${eur(r.cant)}</b><button class="s x" onclick="togRec(${k})">${r.on?'Pausar':'Activar'}</button><button class="s x" onclick="delRec(${k})">✕</button></div>`).join(''):'<p class="mut">Aún no tienes ninguno.</p>')
+   +'<h2 style="margin-top:16px">Nuevo recurrente</h2><div class="fm"><div class="row"><select id="rt"><option value="g">Gasto</option><option value="i">Ingreso</option></select><input type="text" id="ri" inputmode="decimal" placeholder="Importe" style="flex:1;min-width:90px"><input type="text" id="rd" inputmode="numeric" placeholder="Día (1-28)" style="width:110px"></div>'
+   +'<input type="text" id="rc" list="cl" placeholder="Categoría o de quién"><input type="text" id="rx" placeholder="Detalle (ej: Spotify)"><select id="rs"><option value="n">Empezar el mes que viene</option><option value="e">Empezar este mes</option></select></div>'
+   +'<div class="row" style="margin-top:14px"><button onclick="addRec()">Añadir recurrente</button><button class="s" onclick="cerrar()">Cerrar</button></div>');
+}
+function addRec(){
+  const a=num($('ri').value),d=parseInt($('rd').value,10);
+  if(a===null||a<=0||!(d>=1&&d<=28))return toast('Pon un importe válido y un día entre 1 y 28.');
+  const m=hoy().slice(0,7);
+  AJ.rec.push({id:Date.now().toString(36),t:$('rt').value,cant:a,cat:$('rc').value.trim(),det:$('rx').value.trim(),dia:d,on:true,ult:$('rs').value==='e'?ant(m):m});
+  guardarAj();aplicarRec();abrirRec();pintarAj();
+}
+function togRec(k){const r=AJ.rec[k];r.on=!r.on;if(r.on)r.ult=hoy().slice(0,7);guardarAj();abrirRec();pintarAj()}
+function delRec(k){AJ.rec.splice(k,1);guardarAj();abrirRec();pintarAj()}
+
+/* editar movimiento */
+function editar(i){
+  const x=rows[i];if(!x)return;
+  ov(`<h2>Editar ${x.t==='g'?'gasto':'ingreso'}</h2><div class="fm"><label>Fecha<input type="date" id="ef" value="${x.fecha}"></label><label>Importe<input type="text" id="ei" inputmode="decimal" value="${String(x.cant).replace('.',',')}"></label><label>${x.t==='g'?'Categoría':'Origen'}<input type="text" id="ec" list="cl" value="${esc(x.t==='g'?x.cat:x.ori)}"></label><label>Detalle<input type="text" id="ed" value="${esc(x.det)}"></label></div><div class="row" style="margin-top:14px"><button onclick="guardarEd(${i})">Guardar cambios</button><button class="s" onclick="cerrar()">Cancelar</button></div>`);
+}
+function guardarEd(i){
+  const x=rows[i],f=$('ef').value,a=num($('ei').value),c=$('ec').value.trim(),d=$('ed').value.trim();
+  if(!f||a===null)return toast('Pon una fecha y un importe válido.');
+  dirty.add(x.mes);
+  if(f!==x.fecha){x.fecha=f;x.mes=f.slice(0,7)}
+  dirty.add(x.mes);x.cant=a;x.det=d;
+  if(x.t==='g'){x.c0=norm(c);x.cat=x.c0||'sin categoria'}else x.ori=origen(c+' '+d);
+  consolidar();guardar();LAST=x;cerrar();opciones();sync();pintar();toast('Cambios guardados.');
+}
+
+/* alta rápida (móvil) */
+let Q={t:'g',a:'',c:'',d:'',f:''};
+function qaOpen(){Q={t:'g',a:'',c:'',d:'',f:hoy()};qaR(true)}
+function qaR(first){
+  const k=Q.t==='g'?'cat':'ori',cs=Object.entries(group(rows.filter(x=>x.t===Q.t),k)).sort(desc).slice(0,9).map(x=>x[0]);
+  ov(`<div class="seg"><button class="${Q.t==='g'?'':'s'}" onclick="qaS('g')">Gasto</button><button class="${Q.t==='i'?'':'s'}" onclick="qaS('i')">Ingreso</button></div>
+  <input type="text" id="qi" class="big" inputmode="decimal" placeholder="0,00 €" value="${esc(Q.a)}" oninput="Q.a=this.value">
+  <div class="qg">${cs.map(c=>`<button class="${c===Q.c?'':'s'}" data-c="${esc(c)}" onclick="qaC(this.dataset.c)">${esc(c)}</button>`).join('')}</div>
+  <input type="text" list="cl" placeholder="Otra categoría (opcional)" value="${cs.includes(Q.c)?'':esc(Q.c)}" oninput="Q.c=this.value">
+  <input type="text" placeholder="Detalle (opcional)" value="${esc(Q.d)}" oninput="Q.d=this.value">
+  <div class="row"><input type="date" value="${Q.f}" onchange="Q.f=this.value" style="flex:1"><button onclick="qaG()">Guardar</button></div>`,true);
+  if(first)setTimeout(()=>$('qi').focus(),60);
+}
+function qaS(t){Q.t=t;Q.c='';qaR()}
+function qaC(c){Q.c=Q.c===c?'':c;qaR()}
+function qaG(){
+  const a=num(Q.a);if(a===null||a<=0)return toast('Pon un importe válido.');
+  $('nt').value=Q.t;$('nf').value=Q.f;$('na').value=Q.a;$('nc').value=Q.c;$('nd').value=Q.d;
+  anadir();cerrar();
 }
 
 /* ---------- panel ---------- */
@@ -488,6 +645,7 @@ function donut(e,act,tit){
 }
 function pintar(){
   document.querySelectorAll('.dat').forEach(e=>e.classList.toggle('hide',!rows.length));
+  pintarAj();
   if(!rows.length)return;
   const sub=sel(),G=sub.filter(x=>x.t==='g'),I=sub.filter(x=>x.t==='i');
   const nm=new Set(sub.map(x=>x.mes)).size||1,g=sum(G),i=sum(I);
@@ -512,7 +670,7 @@ function pintar(){
   $('tg').className=S.tab==='g'?'':'s';$('ti').className=S.tab==='i'?'':'s';
   const q=norm($('s').value);
   const L=sub.filter(x=>x.t===S.tab&&(S.tab!=='g'||!S.cat||x.cat===S.cat)&&(!q||norm(x.det+' '+(x.cat||'')+' '+(x.ori||'')).includes(q))).sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  $('tbl').innerHTML='<table>'+L.slice(0,S.n).map(x=>`<tr${x===LAST?' class="nw"':''}><td>${x.fecha}</td><td>${esc(x.t==='g'?x.cat:x.ori)}</td><td>${esc(x.det)}</td><td class="r">${eur(x.cant)}</td><td><button class="s x" title="Borrar" onclick="del(${rows.indexOf(x)})">✕</button></td></tr>`).join('')+'</table>'
+  $('tbl').innerHTML='<table>'+L.slice(0,S.n).map(x=>`<tr${x===LAST?' class="nw"':''}><td>${x.fecha}</td><td>${esc(x.t==='g'?x.cat:x.ori)}</td><td>${esc(x.det)}</td><td class="r">${eur(x.cant)}</td><td class="ac2"><button class="s x" title="Editar" onclick="editar(${rows.indexOf(x)})">✎</button><button class="s x" title="Borrar" onclick="del(${rows.indexOf(x)})">✕</button></td></tr>`).join('')+'</table>'
     +(L.length>S.n?`<button class="s" onclick="S.n+=40;pintar()">Ver más (${L.length-S.n})</button>`:'')+`<p class="mut">${L.length} movimientos · ${eur(sum(L))}</p>`;
 }
 $('chart').onclick=e=>{const c=e.target.closest('.cm');if(c){S.y=c.dataset.m.slice(0,4);S.m=c.dataset.m.slice(5);S.n=40;sync();pintar()}};
@@ -605,6 +763,8 @@ if(GH)ghLeer().then(d=>{
   else setSync('Conectado a GitHub; el fichero se creará al guardar.')
 }).catch(e=>setSync('No pude leer de GitHub: '+e.message,1));
 nubeInit();
+if(!FIREBASE.projectId)aplicarRec();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
